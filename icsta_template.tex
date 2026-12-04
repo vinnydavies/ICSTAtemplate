@@ -1,0 +1,211 @@
+%% =====================================================================
+%% icsta_template.tex -- Unofficial LaTeX template for ICSTA papers
+%% ---------------------------------------------------------------------
+%% Compile with pdfLaTeX (or XeLaTeX) + BibTeX, e.g.
+%%     pdflatex icsta_template
+%%     bibtex   icsta_template
+%%     pdflatex icsta_template
+%%     pdflatex icsta_template
+%% or simply:  latexmk -pdf icsta_template
+%%
+%% Files needed in the same folder:
+%%     icsta_template.tex   (this file)
+%%     icsta.sty            (style file -- do not edit)
+%%     references.bib       (your BibTeX references)
+%% =====================================================================
+
+\documentclass[11pt]{article}
+\usepackage{icsta}
+
+%% =====================================================================
+%% CONFERENCE DETAILS  <<< CHANGE THESE FOR EACH YEAR'S CONFERENCE >>>
+%% ---------------------------------------------------------------------
+%% These appear in the header on the first page and in the page
+%% footers. Update the conference name/year, LOCATION and DATES to
+%% match the current call for papers.
+%% =====================================================================
+% Full conference name, including the year abbreviation, e.g. (ICSTA'26):
+\conferencename{International Conference on Statistics: Theory and Applications (ICSTA'XX)}
+% Conference LOCATION (city, country):
+\conferencelocation{City, Country}
+% Conference DATES:
+\conferencedates{Month DD - DD, YYYY}
+% Paper number assigned by the submission system (also used in page footers):
+\papernumber{XXX}
+% DOI (leave as TBA until assigned):
+\paperdoi{TBA}
+
+%% =====================================================================
+%% TITLE AND AUTHORS
+%% ---------------------------------------------------------------------
+%% Use \authornames{} for the author list and \affiliation{} for each
+%% line of affiliation / address / e-mail. Separate lines with \\.
+%% =====================================================================
+\title{An Example Title for a Paper Submitted to the Conference}
+
+\author{
+\authornames{Alex Example\textsuperscript{1}, Sam Placeholder\textsuperscript{1}, Jordan Sample\textsuperscript{2}*}\\
+\affiliation{\textsuperscript{1}Department of Statistics, Example University,}\\
+\affiliation{1 University Road, Example City, EX1 2AB, Country}\\
+\affiliation{\textsuperscript{2}Institute of Placeholder Studies, Sample Institute, Another City, Country}\\
+\affiliation{alex.example@example.edu; sam.placeholder@example.edu; jordan.sample@example.org}\\
+\affiliation{*Corresponding author}
+}
+
+\begin{document}
+\maketitle
+
+%% =====================================================================
+%% ABSTRACT AND KEYWORDS
+%% =====================================================================
+\begin{abstract}
+This is the abstract of your paper. It should briefly summarise the
+problem being addressed, the methods used, the main results and the
+conclusions of the work. The abstract is a single paragraph and should
+typically be no longer than around 250 words. Avoid citations,
+undefined abbreviations and mathematical notation in the abstract
+where possible. Replace this placeholder text with your own abstract.
+\end{abstract}
+
+\keywords{Keyword One; Keyword Two; Keyword Three; Keyword Four}
+
+%% =====================================================================
+%% MAIN TEXT
+%% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+This is the introduction. Use it to describe the motivation for the
+work, summarise relevant literature and state the contributions of the
+paper. Citations are made with \verb|\cite{key}|, for example a journal
+article \cite{example_article_2020}, a book \cite{example_book_2018}
+and a conference paper \cite{example_inproceedings_2022}. Several
+works can be cited together \cite{example_article_2020,example_techreport_2021}.
+
+The remainder of the paper is organised as follows.
+Section~\ref{sec:methods} describes the methodology,
+Section~\ref{sec:results} presents the results, and
+Section~\ref{sec:conclusion} concludes.
+
+\section{Methodology}\label{sec:methods}
+
+Describe your methods here. Equations can be numbered and
+cross-referenced. For example, a simple linear regression model is
+given by
+\begin{equation}\label{eq:model}
+    y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \qquad
+    \varepsilon_i \sim \mathcal{N}(0, \sigma^2), \quad i = 1, \dots, n,
+\end{equation}
+and the parameters in \eqref{eq:model} can be estimated by
+least squares \cite{example_book_2018}.
+
+\subsection{An Example Subsection}\label{sec:sub}
+
+Subsections are numbered automatically, as in
+Section~\ref{sec:sub}. Inline mathematics such as
+$\hat{\beta} = (X^\top X)^{-1} X^\top y$ is written between dollar
+signs.
+
+\section{Results}\label{sec:results}
+
+Results can be presented in figures and tables. Figure~\ref{fig:single}
+shows an example of a single figure, Figure~\ref{fig:sidebyside} shows
+two figures side by side (with panels \ref{fig:left} and
+\ref{fig:right}), and Table~\ref{tab:example} shows an example table.
+
+%% ---------------------------------------------------------------------
+%% EXAMPLE FIGURE (single)
+%% ---------------------------------------------------------------------
+%% The \fbox{...} below is just an empty placeholder box. To use your
+%% own figure:
+%%   1. COMMENT OUT (or delete) the \fbox{\parbox{...}} line(s).
+%%   2. UNCOMMENT the \includegraphics line and change the file name
+%%      (and width/height) to point to your image, e.g.
+%%      figures/my_plot.png or figures/my_plot.pdf.
+%% ---------------------------------------------------------------------
+\begin{figure}[t]
+    \centering
+    % \includegraphics[width=13cm]{figures/my_figure.png}
+    \fbox{\parbox[c][5cm][c]{13cm}{\centering\small Placeholder figure.\\ Comment out this box and uncomment \texttt{\textbackslash includegraphics} to insert your own figure.}}
+    \caption{An example caption for a single figure. Captions for figures
+    are placed below the figure. Describe what is shown, including the
+    meaning of any colours, symbols or line types.}
+    \label{fig:single}
+\end{figure}
+
+%% ---------------------------------------------------------------------
+%% EXAMPLE FIGURE (two panels side by side)
+%% ---------------------------------------------------------------------
+%% As above: comment out each \fbox{...} placeholder and uncomment the
+%% corresponding \includegraphics line with your own file name.
+%% ---------------------------------------------------------------------
+\begin{figure}[t]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % \includegraphics[width=\textwidth,height=4.5cm]{figures/my_left_figure.png}
+        \fbox{\parbox[c][4.5cm][c]{0.95\textwidth}{\centering\small Placeholder (left panel).\\ Comment out and replace with \texttt{\textbackslash includegraphics}.}}
+        \caption{Left panel.}
+        \label{fig:left}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        % \includegraphics[width=\textwidth,height=4.5cm]{figures/my_right_figure.png}
+        \fbox{\parbox[c][4.5cm][c]{0.95\textwidth}{\centering\small Placeholder (right panel).\\ Comment out and replace with \texttt{\textbackslash includegraphics}.}}
+        \caption{Right panel.}
+        \label{fig:right}
+    \end{subfigure}
+    \caption{An example of two figures placed side by side, showing
+    (\subref{fig:left}) the left panel and (\subref{fig:right}) the right panel.}
+    \label{fig:sidebyside}
+\end{figure}
+
+As shown in Figure~\ref{fig:single}, you should discuss each figure in
+the text. Each table, such as Table~\ref{tab:example}, should also be discussed in the text.
+
+%% ---------------------------------------------------------------------
+%% EXAMPLE TABLE
+%% ---------------------------------------------------------------------
+%% Table captions are placed ABOVE the table. Replace the placeholder entries
+%% with your own. The table spans the full text width using tabularx.
+%% ---------------------------------------------------------------------
+\begin{table}[b]
+    \renewcommand{\arraystretch}{0.85}
+    \centering
+    \caption{An example table. Captions for tables are placed above the
+    table.}
+    \label{tab:example}
+    \begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}X|*{4}{>{\centering\arraybackslash}X|}}
+        \hline
+        \diagbox[innerwidth=2.5cm]{Row}{Column} & Column A & Column B & Column C & Column D \\ \hline
+        Row 1 & Entry & Entry & Entry & Entry \\ \hline
+        Row 2 & Entry & Entry & Entry & Entry \\ \hline
+        Row 3 & Entry & Entry & Entry & Entry \\ \hline
+    \end{tabularx}
+\end{table}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Summarise the main findings of the paper here, and discuss limitations
+and possible directions for future work.
+
+%% =====================================================================
+%% ACKNOWLEDGEMENTS (optional)
+%% ---------------------------------------------------------------------
+%% Sponsorship, funding and contributions from colleagues not included
+%% as authors go here. If no acknowledgement is necessary, comment out
+%% or delete this section.
+%% =====================================================================
+\section*{Acknowledgements}
+The authors thank the Example Funding Council for support under grant
+number XX/0000000/0.
+
+%% =====================================================================
+%% REFERENCES
+%% ---------------------------------------------------------------------
+%% Add your references to references.bib. Only cited entries appear.
+%% =====================================================================
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+\end{document}
