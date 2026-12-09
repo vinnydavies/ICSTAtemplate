@@ -39,9 +39,7 @@ The template also works on Overleaf: upload the three files and set the compiler
 
 ## Credits
 
-Originally created by XXXX.
-
-Created by Vinny Davies with the help of Generative AI.
+Originally created by Agnieszka Borowska, further developed by Vinny Davies with the help of Generative AI.
 
 ## Issues
 
